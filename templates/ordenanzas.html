@@ -1,0 +1,128 @@
+{% extends "layout.html" %}
+
+{% block title %}Listado de Ordenanzas{% endblock %}
+
+{% block content %}
+<div>
+    <h2>Listado de Ordenanzas</h2>
+    <!-- 🔍 Buscador -->
+    <form method="get" action="{{ url_for('ordenanzas') }}" class="buscador2">
+        <input type="text" name="q" placeholder="Buscar por número o nombre" value="{{ busqueda }}">
+        <button type="submit">Buscar</button>
+        {% if busqueda %}
+            <a href="{{ url_for('ordenanzas') }}">Limpiar</a>
+        {% endif %}
+    </form>
+</div>
+<div class="list-container">
+    <table>
+        <tr>
+            <th>Número</th>
+            <th>Nombre</th>
+            <th>Acciones</th>
+        </tr>
+        {% for o in ordenanzas %}
+        <tr>
+            <td>{{ o.numero }}</td>
+            <td>{{ o.nombre }}</td>
+            <td>
+    
+    <!-- Botón Ver PDF -->
+    <a href="{{ o.link_pdf }}" target="_blank" class="icon-btn btn-pdf" title="Ver PDF">
+     <i class="fa fa-file-pdf-o"></i>
+    </a>
+        
+    <!-- Botón Editar -->
+    <a href="javascript:void(0)" 
+   onclick="abrirModal('{{ o.id }}', '{{ o.numero }}', '{{ o.nombre }}', '{{ o.link_pdf }}')" 
+   class="icon-btn btn-editar" 
+   title="Editar">
+    <i class="fa fa-pencil"></i>
+    </a>
+
+    <!-- Botón Anular -->
+    <a href="{{ url_for('anular_ordenanza', id=o.id) }}"
+       onclick="return confirm('¿Seguro que deseas anular esta ordenanza?')"
+       class="icon-btn btn-anular"
+       title="Anular">
+        <i class="fa fa-trash"></i>
+    </a>
+</td>
+
+
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+<!-- Modal oculto -->
+<div id="modalEditar" class="modal">
+    <div class="modal-contenido">
+        <span class="cerrar">&times;</span>
+        <h3>Editar Ordenanza</h3>
+        {% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="message-container">
+      <p class="success">{{ messages[0] }}</p>
+    </div>
+  {% endif %}
+{% endwith %}
+        <form method="POST" id="formEditar" enctype="multipart/form-data">
+    <input type="hidden" name="id" id="edit-id">
+    
+    <label>Número:</label>
+    <input type="text" name="numero" id="edit-numero" required>
+
+    <label>Nombre:</label>
+    <input type="text" name="nombre" id="edit-nombre" required>
+
+    <label>PDF actual:</label>
+    <a id="current-pdf" href="#" target="_blank">Ver PDF</a>
+
+    <label>Subir nuevo PDF:</label>
+    <input type="file" name="pdf_file" id="edit-pdf" accept="application/pdf,.pdf">
+
+    <button type="submit" class="btn-guardar">Guardar</button>
+</form>
+
+    </div>
+</div>
+
+<script>
+function abrirModal(id, numero, nombre, link_pdf) {
+    document.getElementById("modalEditar").style.display = "flex";
+    document.getElementById("edit-id").value = id;
+    document.getElementById("edit-numero").value = numero;
+    document.getElementById("edit-nombre").value = nombre;
+    
+    // Mostrar el PDF actual
+    const currentPdf = document.getElementById("current-pdf");
+    if (link_pdf) {
+        currentPdf.href = link_pdf;
+        currentPdf.style.display = "inline-block";
+    } else {
+        currentPdf.style.display = "none";
+    }
+
+    // Ajustar action del form dinámicamente
+    document.getElementById("formEditar").action = "/ordenanzas/editar/" + id;
+}
+
+// Cerrar modal con la X
+document.querySelector(".cerrar").onclick = function() {
+    document.getElementById("modalEditar").style.display = "none";
+}
+
+// Cerrar modal con botón "Cerrar"
+document.querySelector(".btn-cerrar").onclick = function() {
+    document.getElementById("modalEditar").style.display = "none";
+}
+
+// Cerrar modal si clickeas fuera del contenido
+window.onclick = function(event) {
+    if (event.target == document.getElementById("modalEditar")) {
+        document.getElementById("modalEditar").style.display = "none";
+    }
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block title %}Cargar Ordenanza{% endblock %}
+
+{% block content %}
+<div class="form-container">
+  <h2>Cargar Nueva Ordenanza</h2>
+  <form method="POST" enctype="multipart/form-data">
+    <input type="text" name="numero" placeholder="Número de Ordenanza" required>
+    <input type="text" name="nombre" placeholder="Nombre" required>
+
+    <!-- Explorador de archivos: solo PDF -->
+    <div class="file-upload">
+     <label for="pdf_file" class="file-label">📂 Elegir PDF</label>
+     <input type="file" id="pdf_file" name="pdf_file" accept="application/pdf,.pdf" required>
+     <span id="file-chosen">Ningún archivo seleccionado</span>
+    </div>
+
+
+    <button type="submit">Guardar</button>
+  </form>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <p class="success">{{ messages[0] }}</p>
+    {% endif %}
+  {% endwith %}
+</div>
+
+<script>
+  const fileInput = document.getElementById("pdf_file");
+  const fileChosen = document.getElementById("file-chosen");
+
+  fileInput.addEventListener("change", function () {
+    fileChosen.textContent = this.files.length > 0 ? this.files[0].name : "Ningún archivo seleccionado";
+  });
+</script>
+
+
+{% endblock %}
+

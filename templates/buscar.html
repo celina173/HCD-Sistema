@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+
+{% block title %}Buscar Ordenanza{% endblock %}
+
+{% block content %}
+<div class="buscador">
+    <h2>Buscar Ordenanza</h2>
+    <form method="POST">
+        <input type="text" name="termino" placeholder="Número o nombre">
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if resultados %}
+    <ul class="lista-resultados">
+        {% for r in resultados %}
+        <li>
+            <span>{{ r.numero }} - {{ r.nombre }}</span>
+            <a href="{{ r.link_pdf }}" target="_blank">Ver PDF</a>
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>
+
+{% endblock %}

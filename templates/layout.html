@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Ordenanzas{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+</head>
+<body>
+    <!-- Menú superior -->
+    <nav class="navbar">
+        <div class="navbar-logo">
+            <a href="{{ url_for('inicio') }}">
+                <img src="{{ url_for('static', filename='LogoHCD.png') }}" alt="Logo" class="logo">
+            </a>
+        </div>
+        <ul class="navbar-menu">
+            <li><a href="{{ url_for('inicio') }}">Inicio</a></li>
+            <li><a href="{{ url_for('ordenanzas') }}">Ordenanzas</a></li>
+            <li><a href="{{ url_for('cargar_ordenanza') }}">Cargar Ordenanza</a></li>
+            <li><a href="{{ url_for('buscar') }}">Buscar</a></li>
+            <li><a href="{{ url_for('logout') }}">Salir</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenido dinámico -->
+    <div class="content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
